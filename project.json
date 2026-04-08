@@ -1,0 +1,29 @@
+{
+  "overview": "D64 Long Release Engine is a deterministic, browser-resident, long-only trading system for Binance USDT-M Futures. It detects accumulation before upside moves, holds through multi-phase expansions, and exits only on genuine exhaustion clusters. The engine models the full lifecycle: base, accumulation, compression, ignition, expansion, continuation shelf, second leg, blow-off risk, and structured exit.",
+  "features": [
+    "Full 16-state release ladder from BUILDING through EXIT_NOW",
+    "BULLAUSDT-class release candidate surfacing before main expansion",
+    "Continuation shelf and second-leg detection (CONTINUATION_BUILD + SECONDARY_IGNITION)",
+    "Cluster-based exit requiring 2-3 convergent signals, never a single candle",
+    "Late entry blocking with extension-distance penalty and notTooLate/notTooSpent scoring",
+    "BlowOffRisk model that raises sensitivity without forcing premature exit",
+    "Composite ReleaseRank rewarding asymmetry, accumulation quality, compression, trigger proximity",
+    "4-tier priority compute: COLD / WARM / HOT / CRITICAL with independent cycle timers",
+    "Pseudo-backend canonical packet protocol: INGRESS → NORMALIZED → DIMENSION → GROUP → CANONICAL → STABILIZED → ACTION → EGRESS",
+    "Runtime health gating that caps reliability and blocks entry when unsafe",
+    "Improving-asymmetry gate for Pressure Candidates (BUILDING/COMPRESSING only qualify if improving)",
+    "Macro leaders separated into Macro Context lane, never competing on the release board"
+  ],
+  "category": "finance",
+  "tags": [
+    "trading",
+    "crypto",
+    "futures",
+    "binance",
+    "release-engine",
+    "technical-analysis",
+    "state-machine",
+    "long-only"
+  ],
+  "last_updated": "2026-04-07T22:47:04.417Z"
+}

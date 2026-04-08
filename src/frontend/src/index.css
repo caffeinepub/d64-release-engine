@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Space Grotesk", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.25rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.67 0.2 142;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.32 0 0;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.9 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.68 0.15 215;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.62 0.25 20;
+    --destructive-foreground: 0.96 0 0;
+
+    --border: 0.85 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.67 0.2 142;
+
+    --chart-1: 0.67 0.2 142;
+    --chart-2: 0.65 0.16 64;
+    --chart-3: 0.68 0.15 215;
+    --chart-4: 0.62 0.25 20;
+    --chart-5: 0.72 0.14 45;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.67 0.2 142;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.9 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.85 0 0;
+    --sidebar-ring: 0.67 0.2 142;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.96 0 0;
+    --card: 0.16 0 0;
+    --card-foreground: 0.96 0 0;
+    --popover: 0.2 0 0;
+    --popover-foreground: 0.96 0 0;
+
+    --primary: 0.67 0.2 142;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.24 0 0;
+    --secondary-foreground: 0.88 0 0;
+    --muted: 0.2 0 0;
+    --muted-foreground: 0.52 0 0;
+
+    --accent: 0.68 0.15 215;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.62 0.25 20;
+    --destructive-foreground: 0.96 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.67 0.2 142;
+
+    --chart-1: 0.67 0.2 142;
+    --chart-2: 0.65 0.16 64;
+    --chart-3: 0.68 0.15 215;
+    --chart-4: 0.62 0.25 20;
+    --chart-5: 0.72 0.14 45;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.96 0 0;
+    --sidebar-primary: 0.67 0.2 142;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.24 0 0;
+    --sidebar-accent-foreground: 0.88 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.67 0.2 142;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .transition-smooth {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Coefficient color bands */
+  .coefficient-high {
+    color: oklch(0.67 0.2 142);
+    font-weight: 600;
+  }
+  .coefficient-mid {
+    color: oklch(0.72 0.14 45);
+    font-weight: 500;
+  }
+  .coefficient-low {
+    color: oklch(0.62 0.25 20);
+    font-weight: 500;
+  }
+
+  /* State badge base */
+  .state-badge {
+    @apply px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wider inline-flex items-center;
+    font-family: var(--font-mono);
+  }
+
+  /* State color variants */
+  .state-idle {
+    @apply state-badge bg-muted text-muted-foreground;
+  }
+  .state-building {
+    @apply state-badge;
+    background: oklch(0.2 0 0);
+    color: oklch(0.52 0 0);
+  }
+  .state-compressing {
+    @apply state-badge;
+    background: oklch(0.22 0.08 260);
+    color: oklch(0.78 0.12 260);
+  }
+  .state-accumulating {
+    @apply state-badge;
+    background: oklch(0.22 0.08 260);
+    color: oklch(0.82 0.14 260);
+  }
+  .state-loaded {
+    @apply state-badge;
+    background: oklch(0.28 0.1 65);
+    color: oklch(0.85 0.15 65);
+  }
+  .state-armed {
+    @apply state-badge;
+    background: oklch(0.3 0.12 65);
+    color: oklch(0.9 0.18 65);
+  }
+  .state-entry {
+    @apply state-badge;
+    background: oklch(0.67 0.2 142);
+    color: oklch(0.12 0 0);
+  }
+  .state-ignition {
+    @apply state-badge;
+    background: oklch(0.7 0.22 142);
+    color: oklch(0.1 0 0);
+    box-shadow: 0 0 8px oklch(0.67 0.2 142 / 0.5);
+  }
+  .state-expansion {
+    @apply state-badge;
+    background: oklch(0.6 0.18 142);
+    color: oklch(0.96 0 0);
+  }
+  .state-parabolic {
+    @apply state-badge;
+    background: oklch(0.65 0.2 142);
+    color: oklch(0.96 0 0);
+    box-shadow: 0 0 6px oklch(0.67 0.2 142 / 0.4);
+  }
+  .state-exhaust {
+    @apply state-badge;
+    background: oklch(0.32 0.14 45);
+    color: oklch(0.85 0.18 45);
+  }
+  .state-exit {
+    @apply state-badge;
+    background: oklch(0.62 0.25 20);
+    color: oklch(0.96 0 0);
+  }
+  .state-invalidated {
+    @apply state-badge;
+    background: oklch(0.22 0.1 20);
+    color: oklch(0.58 0.15 20);
+  }
+
+  /* Terminal glow effect for active states */
+  .glow-green {
+    box-shadow: 0 0 12px oklch(0.67 0.2 142 / 0.35);
+  }
+  .glow-red {
+    box-shadow: 0 0 12px oklch(0.62 0.25 20 / 0.35);
+  }
+  .glow-amber {
+    box-shadow: 0 0 12px oklch(0.72 0.14 65 / 0.35);
+  }
+
+  /* Scrollbar styling for terminal feel */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.28 0 0) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(0.28 0 0);
+    border-radius: 2px;
+  }
+
+  /* Terminal text pulse animation */
+  @keyframes pulse-green {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+  .pulse-live {
+    animation: pulse-green 2s ease-in-out infinite;
+  }
+
+  /* Coefficient bar fill animation */
+  @keyframes bar-fill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: var(--bar-width);
+    }
+  }
+  .bar-fill-animate {
+    animation: bar-fill 0.4s ease-out forwards;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url(/assets/fonts/SpaceGrotesk.woff2) format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url(/assets/fonts/GeistMono.woff2) format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
